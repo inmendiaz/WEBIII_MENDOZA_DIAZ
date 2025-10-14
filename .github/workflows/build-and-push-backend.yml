@@ -47,6 +47,9 @@ jobs:
             echo "version=0.0.0-${GITHUB_SHA::7}" >> $GITHUB_OUTPUT
           fi
 
+      - name: Verify backend folder
+        run: ls -la practica/backend
+
       - name: Build & Push
         uses: docker/build-push-action@v6
         with:
