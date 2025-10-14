@@ -5,8 +5,8 @@ on:
     branches: ["main"]
     tags: ["v*.*.*"]
     paths:
-      - "practica/frontend/**"   
-  workflow_dispatch: {}
+      - "practica/frontend/**"  
+  workflow_dispatch: {} 
 
 jobs:
   build:

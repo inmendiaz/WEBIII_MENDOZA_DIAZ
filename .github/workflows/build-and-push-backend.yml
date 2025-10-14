@@ -5,7 +5,7 @@ on:
     branches: ["main"]
     tags: ["v*.*.*"]
     paths:
-      - "practica/backend/**"     
+      - "practica/backend/**" 
   workflow_dispatch: {}
 
 jobs:
