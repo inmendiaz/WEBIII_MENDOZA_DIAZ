@@ -4,8 +4,7 @@ on:
   push:
     branches: [ "main" ]
     paths:
-      - "build-and-push-frontend/**"
-      - ".github/workflows/frontend-docker.yml"
+      - "practica/frontend/**"
   workflow_dispatch:
     inputs:
       version:

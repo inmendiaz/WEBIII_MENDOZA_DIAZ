@@ -4,7 +4,8 @@ on:
   push:
     branches: [ "main" ]
     paths:
-      - "build-and-push-backend.yml/**"
+      - "apifast/backend/**"
+      - ".github/workflows/backend-docker.yml"
   workflow_dispatch:
     inputs:
       version:
