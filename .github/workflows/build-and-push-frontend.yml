@@ -5,8 +5,8 @@ on:
     branches: ["main"]
     tags: ["v*.*.*"]
     paths:
-      - "practica/frontend/**"  
-  workflow_dispatch: {} 
+      - "practica/frontend/**"
+  workflow_dispatch: {}
 
 jobs:
   build:
@@ -25,7 +25,10 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Determine image name and tag
+      - name: Verificar carpeta frontend
+        run: ls -la practica/frontend
+
+      - name: Determinar nombre y tag de la imagen
         run: |
           REPO_LOWER=$(echo "${{ github.repository }}" | tr '[:upper:]' '[:lower:]')
           echo "IMAGE_NAME=ghcr.io/${REPO_LOWER}/frontend" >> $GITHUB_ENV
@@ -36,9 +39,8 @@ jobs:
           fi
 
       - name: Build image
-        working-directory: practica/frontend
         run: |
-          docker build -t $IMAGE_NAME:$TAG .
+          docker build -t $IMAGE_NAME:$TAG -f practica/frontend/Dockerfile practica/frontend
 
       - name: Push image
         run: |
