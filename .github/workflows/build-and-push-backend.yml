@@ -1,10 +1,10 @@
-name: Build & Push Backend (apifast/backend)
+name: Build & Push Backend (practica/backend)
 
 on:
   push:
     branches: [ "main" ]
     paths:
-      - "apifast/backend/**"
+      - "practica/backend/**"
       - ".github/workflows/backend-docker.yml"
   workflow_dispatch:
     inputs:
@@ -47,8 +47,8 @@ jobs:
       - name: Build & Push
         uses: docker/build-push-action@v6
         with:
-          context: apifast/backend
-          file: apifast/backend/Dockerfile
+          context: practica/backend
+          file: practica/backend/Dockerfile
           push: true
           platforms: linux/amd64
           tags: |
