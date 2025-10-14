@@ -1,0 +1,329 @@
+/* ==============================================
+Estilo CSS para la ChanCalculadora (Estilo 'Niña')
+==============================================
+- Colores Pastel y vibrantes
+- Bordes redondeados y sombras suaves
+- Fuente juguetona (Varela Round)
+*/
+
+/* Importar una fuente juguetona y legible */
+@import url('https://fonts.googleapis.com/css2?family=Varela+Round&display=swap');
+
+/* Base y Contenedor Principal */
+body {
+  margin: 0;
+  font-family: 'Varela Round', sans-serif;
+  background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%); /* Fondo degradado suave */
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.app-container {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 25px; /* Bordes muy redondeados */
+  box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4); /* Sombra rosa suave */
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+}
+
+.title {
+  color: #D81B60; /* Rosa intenso */
+  font-size: 2.5rem;
+  margin-bottom: 25px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* ------------------
+   Resultado 
+   ------------------ */
+.result-box {
+  background-color: #F8BBD0; /* Rosa claro */
+  color: #311B92; /* Púrpura oscuro para contraste */
+  padding: 15px;
+  margin-bottom: 25px;
+  border-radius: 15px;
+  font-size: 1.5rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  border: 2px dashed #D81B60; /* Borde de confeti */
+}
+
+/* ------------------
+   Paneles de Configuración e Inputs
+   ------------------ */
+.config-panel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  color: #6A1B9A; /* Púrpura */
+  font-weight: bold;
+}
+
+.config-panel input {
+    width: 60px;
+    text-align: center;
+}
+
+.inputs-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.num-input,
+.config-panel input {
+  padding: 12px 15px;
+  border: 2px solid #F8BBD0; /* Borde rosa suave */
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s;
+  box-shadow: inset 0 1px 5px rgba(0, 0, 0, 0.05);
+  flex-grow: 1; /* Permite que los inputs crezcan */
+  max-width: 180px;
+}
+
+.num-input:focus,
+.config-panel input:focus {
+  border-color: #D81B60; /* Rosa intenso al enfocar */
+  box-shadow: 0 0 8px rgba(216, 27, 96, 0.4);
+}
+
+/* ------------------
+   Botones de Operaciones
+   ------------------ */
+.operations-panel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.btn {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 20px; /* Botones tipo píldora */
+  color: #ffffff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  min-width: 120px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.25);
+}
+
+.btn:active {
+  transform: translateY(-1px);
+}
+
+/* Colores Específicos de Botones (Pasteles y Brillos) */
+.primary { /* Sumar (Teal/Menta) */
+  background: linear-gradient(45deg, #80CBC4, #4DD0E1);
+}
+.warning { /* Restar (Coral/Naranja suave) */
+  background: linear-gradient(45deg, #FFCCBC, #FF8A65);
+}
+.success { /* Multiplicar (Menta/Verde pastel) */
+  background: linear-gradient(45deg, #C5E1A5, #8BC34A);
+}
+.danger { /* Dividir (Lavanda/Púrpura claro) */
+  background: linear-gradient(45deg, #E1BEE7, #BA68C8);
+}
+
+/* ------------------
+   Filtros de Historial
+   ------------------ */
+.filter-panel {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.filter-panel select,
+.filter-panel input[type="date"] {
+  padding: 10px 14px;
+  border: 2px solid #F8BBD0;
+  border-radius: 10px;
+  font-size: 1rem;
+  background: #FFF0F6;
+  color: #6A1B9A;
+  outline: none;
+  box-shadow: 0 2px 8px rgba(216, 27, 96, 0.06);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.filter-panel select:focus,
+.filter-panel input[type="date"]:focus {
+  border-color: #D81B60;
+  box-shadow: 0 0 8px rgba(216, 27, 96, 0.18);
+}
+
+.filter-panel .btn {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #F8BBD0 0%, #CE93D8 100%);
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(156, 39, 176, 0.14);
+  transition: box-shadow 0.3s, transform 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.filter-panel .btn:hover {
+  box-shadow: 0 6px 20px rgba(216, 27, 96, 0.22);
+  transform: translateY(-2px);
+}
+
+
+.history-container h3 {
+  color: #6A1B9A; /* Púrpura oscuro */
+  border-bottom: 3px solid #F8BBD0; /* Línea de división rosa suave */
+  padding-bottom: 8px;
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+}
+
+.hist-table {
+  width: 100%;
+  border-collapse: separate; /* Permite border-radius en celdas */
+  border-spacing: 0 8px; /* Espacio entre filas */
+  font-size: 0.9rem;
+}
+
+.hist-table thead th {
+  background-color: #D81B60; /* Encabezado Rosa Intenso */
+  color: white;
+  padding: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.hist-table thead th:first-child {
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+}
+
+.hist-table thead th:last-child {
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+.hist-table tbody tr {
+  background-color: #FCE4EC; /* Filas en Rosa muy pálido */
+  transition: background-color 0.2s;
+}
+
+.hist-table tbody tr:hover {
+  background-color: #F8BBD0; /* Rosa un poco más intenso al pasar el mouse */
+}
+
+.hist-table td {
+  padding: 12px;
+  border: none;
+}
+
+/* Esquinas redondeadas para las filas */
+.hist-table tbody tr td:first-child {
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+}
+
+.hist-table tbody tr td:last-child {
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+.no-data {
+  color: #9C27B0; /* Púrpura */
+  font-style: italic;
+  padding: 10px;
+}
+
+
+@media (max-width: 500px) {
+  .app-container {
+    padding: 20px;
+    border-radius: 15px;
+  }
+  
+  .title {
+    font-size: 2rem;
+  }
+  
+  .operations-panel {
+    flex-direction: column;
+  }
+  
+  .btn {
+    width: 100%;
+    min-width: auto;
+  }
+  
+  .inputs-panel {
+    flex-direction: column;
+  }
+  
+  .num-input {
+    max-width: 100%;
+  }
+  
+  .hist-table, .hist-table thead, .hist-table tbody, .hist-table th, .hist-table td, .hist-table tr {
+    display: block;
+    width: 100%;
+  }
+
+  /* Ocultar encabezados en móvil y mostrar como etiquetas */
+  .hist-table thead {
+    display: none;
+  }
+  
+  .hist-table tr {
+    margin-bottom: 10px;
+    border: 1px solid #D81B60;
+    border-radius: 10px;
+  }
+  
+  .hist-table td {
+    padding: 8px 12px;
+    text-align: right;
+    position: relative;
+    border-bottom: 1px dashed #F8BBD0;
+  }
+  
+  .hist-table td:before {
+    content: attr(data-label);
+    position: absolute;
+    left: 10px;
+    font-weight: bold;
+    color: #6A1B9A;
+  }
+  
+  .hist-table tbody tr td:nth-child(1):before { content: 'Números:'; }
+  .hist-table tbody tr td:nth-child(2):before { content: 'Operación:'; }
+  .hist-table tbody tr td:nth-child(3):before { content: 'Resultado:'; }
+  .hist-table tbody tr td:nth-child(4):before { content: 'Fecha:'; border-bottom: none; }
+  
+  .hist-table tbody tr td:last-child { border-bottom: none; }
+}
+
