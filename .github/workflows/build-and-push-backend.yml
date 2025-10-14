@@ -1,11 +1,10 @@
-name: Build & Push Backend (practica/backend)
+name: Build & Push Backend
 
 on:
   push:
     branches: [ "main" ]
     paths:
       - "practica/backend/**"
-      - ".github/workflows/backend-docker.yml"
   workflow_dispatch:
     inputs:
       version:
@@ -19,7 +18,6 @@ permissions:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository }}/backend
 
 jobs:
   build-and-push:
@@ -34,6 +32,11 @@ jobs:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set lowercase repo name
+        id: repo
+        run: |
+          echo "repo_lower=$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_OUTPUT
 
       - name: Resolve version
         id: v
@@ -52,8 +55,8 @@ jobs:
           push: true
           platforms: linux/amd64
           tags: |
-            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
-            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:v${{ steps.v.outputs.version }}
+            ${{ env.REGISTRY }}/${{ steps.repo.outputs.repo_lower }}/backend:latest
+            ${{ env.REGISTRY }}/${{ steps.repo.outputs.repo_lower }}/backend:v${{ steps.v.outputs.version }}
           labels: |
             org.opencontainers.image.source=${{ github.repositoryUrl }}
             org.opencontainers.image.revision=${{ github.sha }}
